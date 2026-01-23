@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="attendanceApp">
+<head>
+    <meta charset="UTF-8">
+    <title>College Attendance Management</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            padding: 8px;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        thead {
+            background-color: #343a40;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .present-badge {
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        .absent-badge {
+            background: #dc3545;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        .status-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f1f1;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin-top: 15px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body ng-controller="AttendanceController">
+
+<div class="container">
+    <h2>College Attendance Management System</h2>
+
+    <!-- Search -->
+    <input type="text" ng-model="searchText" placeholder="Search by name or roll number">
+
+    <!-- Status Filter -->
+    <select ng-model="statusFilter">
+        <option value="">All Students</option>
+        <option value="Present">Present Students</option>
+        <option value="Absent">Absent Students</option>
+    </select>
+
+    <!-- Attendance Table -->
+    <table ng-if="students.length > 0">
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Status</th>
+                <th>Mark Attendance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="student in students 
+                | filter:searchText 
+                | filter:{status: statusFilter} 
+                track by student.roll">
+                
+                <td>{{$index + 1}}</td>
+                <td>{{student.roll}}</td>
+                <td>{{student.name}}</td>
+                <td>
+                    <span ng-if="student.status=='Present'" class="present-badge">Present</span>
+                    <span ng-if="student.status=='Absent'" class="absent-badge">Absent</span>
+                </td>
+                <td class="status-toggle">
+                    <label>
+                        <input type="radio" ng-model="student.status"
+                               value="Present" ng-change="updateSummary()"> 
+                    </label>
+                    <label>
+                        <input type="radio" ng-model="student.status"
+                               value="Absent" ng-change="updateSummary()"> 
+                    </label>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div>Total: {{ totalStudents }}</div>
+        <div>Present: {{ presentCount }}</div>
+        <div>Absent: {{ absentCount }}</div>
+    </div>
+
+    <div style="text-align:center;">
+        <button ng-click="resetAttendance()">Reset Attendance</button>
+    </div>
+</div>
+
+<script>
+    var app = angular.module('attendanceApp', []);
+
+    app.controller('AttendanceController', function ($scope) {
+
+        $scope.students = [
+            { roll: 1, name: 'Rahul Sharma', status: 'Absent' },
+            { roll: 2, name: 'Priya Verma', status: 'Absent' },
+            { roll: 3, name: 'Amit Patel', status: 'Absent' },
+            { roll: 4, name: 'Sneha Kulkarni', status: 'Absent' },
+            { roll: 5, name: 'Aradhya Patil', status: 'Absent' },
+            { roll: 6, name: 'Kajal Mandve', status: 'Absent' },
+            { roll: 7, name: 'Disha Kamble', status: 'Absent' },
+            { roll: 8, name: 'Vaishnavi Kadam', status: 'Absent' },
+            { roll: 9, name: 'Rajveer More', status: 'Absent' },
+            { roll: 10, name: 'Asmita Rane', status: 'Absent' }
+        ];
+
+        $scope.updateSummary = function () {
+            $scope.totalStudents = $scope.students.length;
+            $scope.presentCount = $scope.students.filter(s => s.status === 'Present').length;
+            $scope.absentCount = $scope.students.filter(s => s.status === 'Absent').length;
+        };
+
+        $scope.resetAttendance = function () {
+            $scope.students.forEach(s => s.status = 'Absent');
+            $scope.updateSummary();
+        };
+
+        $scope.updateSummary();
+    });
+</script>
+
+</body>
+</html>

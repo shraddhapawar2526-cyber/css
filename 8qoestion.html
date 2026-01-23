@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>AngularJS Filters with Submit</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>AngularJS Filters with Submit Button</h2>
+
+<form ng-submit="applyFilters()">
+
+    <label>Enter Name:</label>
+    <input type="text" ng-model="nameInput" required>
+    <br><br>
+
+    <label>Enter Price:</label>
+    <input type="number" ng-model="priceInput" required>
+    <br><br>
+
+    <label>Search Student:</label>
+    <input type="text" ng-model="searchName">
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<hr>
+
+<!-- Filters will apply only after submit -->
+<div ng-if="submitted">
+
+    <h3>1. Uppercase Filter</h3>
+    <p>{{ nameInput | uppercase }}</p>
+
+    <h3>2. Lowercase Filter</h3>
+    <p>{{ nameInput | lowercase }}</p>
+
+    <h3>3. Currency Filter</h3>
+    <p>{{ priceInput | currency:"₹" }}</p>
+
+    <h3>4. Date Filter</h3>
+    <p>{{ today | date:'fullDate' }}</p>
+
+    <h3>5. Number Filter</h3>
+    <p>{{ 12345.6789 | number:2 }}</p>
+
+    <h3>6. Search Filter</h3>
+    <ul>
+        <li ng-repeat="stud in students | filter:searchName">
+            {{ stud.name }} - {{ stud.marks }}
+        </li>
+    </ul>
+
+    <h3>7. orderBy Filter</h3>
+    <ul>
+        <li ng-repeat="stud in students | orderBy:'marks'">
+            {{ stud.name }} - {{ stud.marks }}
+        </li>
+    </ul>
+
+</div>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope) {
+
+    $scope.today = new Date();
+
+    $scope.students = [
+        {name: "Rohan", marks: 85},
+        {name: "Amit", marks: 72},
+        {name: "Sneha", marks: 92}
+    ];
+
+    $scope.submitted = false;
+
+    $scope.applyFilters = function() {
+        $scope.submitted = true;
+        alert("Filters applied successfully!");
+    };
+});
+</script>
+
+</body>
+</html>

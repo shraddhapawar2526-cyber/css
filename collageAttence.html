@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="attendanceApp">
+<head>
+    <meta charset="UTF-8">
+    <title>College Attendance App</title>
+
+    <!-- 4.1.2 Load AngularJS library via CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- Responsive layout -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 15px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            max-width: 300px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .present {
+            background-color: #d4edda;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .absent {
+            background-color: #f8d7da;
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        .summary {
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<!-- 4.1.1 Initialize application using ng-app -->
+<body ng-controller="AttendanceController">
+
+    <h2>College Attendance Management System</h2>
+
+    <!-- 4.5 Filtering & Search -->
+    <input type="text"
+           ng-model="searchText"
+           placeholder="Search by Name or Roll Number">
+
+    <!-- 4.3 Attendance Marking -->
+    <table>
+        <tr>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Attendance</th>
+        </tr>
+
+        <!-- 4.3.1 Display student list using ng-repeat -->
+        <tr ng-repeat="student in students | filter:searchText"
+            ng-class="{'present': student.status=='Present',
+                       'absent': student.status=='Absent'}">
+            <td>{{student.roll}}</td>
+            <td>{{student.name}}</td>
+            <td>
+                <!-- 4.3.2 Radio buttons -->
+                <label>
+                    <input type="radio"
+                           ng-model="student.status"
+                           value="Present"> Present
+                </label>
+                <label>
+                    <input type="radio"
+                           ng-model="student.status"
+                           value="Absent"> Absent
+                </label>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 4.4 Attendance Summary -->
+    <div class="summary">
+        <h3>Attendance Summary</h3>
+        <p>Total Students: {{students.length}}</p>
+        <p>Present Students: {{getPresentCount()}}</p>
+        <p>Absent Students: {{getAbsentCount()}}</p>
+    </div>
+
+    <!-- 4.6 Attendance Reset -->
+    <button ng-click="resetAttendance()">Reset Attendance</button>
+
+    <!-- AngularJS Code -->
+    <script>
+        // AngularJS Module
+        var app = angular.module("attendanceApp", []);
+
+        // Controller
+        app.controller("AttendanceController", function($scope) {
+
+            // 4.2 Student Data Management
+            $scope.students = [
+                { roll: 1, name: "Amit Sharma", status: "Absent" },
+                { roll: 2, name: "Priya Verma", status: "Absent" },
+                { roll: 3, name: "Rahul Singh", status: "Absent" },
+                { roll: 4, name: "Sneha Patil", status: "Absent" },
+                { roll: 5, name: "Snehal Patil", status: "Absent" },
+                { roll: 6, name: "Aradhya Patil", status: "Absent" },
+                { roll: 7, name: "Kajal Mandve", status: "Absent" },
+                { roll: 8, name: "Disha Kamble", status: "Absent" },
+                { roll: 9, name: "Vaishanvi Kadam", status: "Absent" },
+                { roll: 10, name: "Rajveer More", status: "Absent" },
+                { roll: 11, name: "Asmita Rane ", status: "Absent" },
+                { roll: 12, name: "Tejas Mahadik", status: "Absent" },
+                { roll: 13, name: "Radha Suryvanshi", status: "Absent" },
+                { roll: 14, name: "Soma Mohite", status: "Absent" },
+                { roll: 15, name: "Seema Pawar", status: "Absent" },
+                { roll: 16, name: "Mandar Duble", status: "Absent" },
+                { roll: 17, name: "Saniya Patel", status: "Absent" },
+                { roll: 18, name: "Yash Chavan", status: "Absent" },
+                { roll: 19, name: "Harsh Kadam", status: "Absent" },
+                { roll: 20, name: "Archana Domb", status: "Absent" },
+                { roll: 21, name: "Varad Pawar", status: "Absent" },
+                { roll: 22, name: "Raj More", status: "Absent" },
+                { roll: 23, name: "Jaydeep Patel", status: "Absent" },
+                { roll: 24, name: "Vedant Chavan", status: "Absent" },
+                { roll: 25, name: "Krishana Kadam", status: "Absent" },
+                { roll: 26, name: "Kartiki Domb", status: "Absent" },
+                { roll: 27, name: "Shravani Mohite", status: "Absent" }
+            ];
+
+            // 4.4.2 Count Present Students
+            $scope.getPresentCount = function() {
+                var count = 0;
+                angular.forEach($scope.students, function(student) {
+                    if (student.status === "Present") {
+                        count++;
+                    }
+                });
+                return count;
+            };
+
+            // 4.4.3 Count Absent Students
+            $scope.getAbsentCount = function() {
+                return $scope.students.length - $scope.getPresentCount();
+            };
+
+            // 4.6 Reset Attendance
+            $scope.resetAttendance = function() {
+                angular.forEach($scope.students, function(student) {
+                    student.status = "Absent";
+                });
+            };
+
+        });
+    </script>
+
+</body>
+</html>

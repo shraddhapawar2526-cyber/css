@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>AngularJS Form Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>Employee Registration Form</h2>
+
+<form name="myForm" novalidate>
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" name="name" ng-model="employee.name" required>
+    <span ng-show="myForm.name.$touched && myForm.name.$invalid" style="color:red;">
+        Name is required
+    </span>
+    <br><br>
+
+    <!-- Email -->
+    <label>Email ID:</label>
+    <input type="email" name="email" ng-model="employee.email" required>
+    <span ng-show="myForm.email.$touched && myForm.email.$invalid" style="color:red;">
+        Valid Email is required
+    </span>
+    <br><br>
+
+    <!-- Age -->
+    <label>Age:</label>
+    <input type="number" name="age" ng-model="employee.age" min="18" max="60" required>
+    <span ng-show="myForm.age.$touched && myForm.age.$invalid" style="color:red;">
+        Age must be between 18 and 60
+    </span>
+    <br><br>
+
+    <!-- Department -->
+    <label>Department:</label>
+    <select name="department" ng-model="employee.department" required>
+        <option value="">--Select--</option>
+        <option value="manager">Manager</option>
+        <option value="hr">HR</option>
+        <option value="clerk">Clerk</option>
+        <option value="finance">Finance</option>
+    </select>
+    <span ng-show="myForm.department.$touched && myForm.department.$invalid" style="color:red;">
+        Department is required
+    </span>
+    <br><br>
+
+    <!-- Gender -->
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male" ng-model="employee.gender" required> Male<br>
+    <input type="radio" name="gender" value="Female" ng-model="employee.gender"> Female<br>
+    <input type="radio" name="gender" value="Other" ng-model="employee.gender"> Other<br>
+    <span ng-show="myForm.gender.$touched && myForm.gender.$invalid" style="color:red;">
+        Gender is required
+    </span>
+    <br><br>
+
+    <!-- Contact -->
+    <label>Contact Number:</label>
+    <input type="tel" name="contact" ng-model="employee.contact"
+           ng-pattern="/^[0-9]{10}$/" required>
+    <span ng-show="myForm.contact.$touched && myForm.contact.$invalid" style="color:red;">
+        Enter valid 10-digit contact number
+    </span>
+    <br><br>
+
+    <!-- Address -->
+    <label>Address:</label>
+    <textarea name="address" ng-model="employee.address" required></textarea>
+    <span ng-show="myForm.address.$touched && myForm.address.$invalid" style="color:red;">
+        Address is required
+    </span>
+    <br><br>
+
+    <!-- Submit -->
+    <button type="submit" ng-disabled="myForm.$invalid">Submit</button>
+
+</form>
+
+<script>
+    var app = angular.module("myApp", []);
+    app.controller("myCtrl", function ($scope) {
+        $scope.employee = {};
+    });
+</script>
+
+</body>
+</html>

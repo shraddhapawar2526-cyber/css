@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>AngularJS Events</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>AngularJS Event Handling</h2>
+<h3>{{ message }}</h3>
+
+<!-- Mouse Events Area -->
+<div style="width:200px;height:120px;background:#d8d9e7;padding:10px;"
+     ng-mouseover="showMouseOver()"
+     ng-mouseleave="showMouseLeave()"
+     ng-mousedown="mouseDown()"
+     ng-mouseup="mouseUp()"
+     ng-click="mouseClick()">
+  Click / Hold Mouse Here
+</div>
+
+<br>
+
+<button ng-click="showClick()">Button Click</button>
+<button ng-dblclick="showDoubleClick()">Double Click</button>
+
+<br><br>
+
+<input type="text"
+       placeholder="Type something..."
+       ng-keydown="keyDown($event)"
+       ng-keyup="keyUp($event)">
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope) {
+
+  $scope.message = "Events will be shown here";
+
+  $scope.showClick = function() {
+    $scope.message = "Button Clicked!";
+  };
+
+  $scope.showDoubleClick = function() {
+    $scope.message = "Button Double Clicked!";
+  };
+
+  $scope.showMouseOver = function() {
+    $scope.message = "Mouse Over!";
+  };
+
+  $scope.showMouseLeave = function() {
+    $scope.message = "Mouse Left the box!";
+  };
+
+  // Mouse Events
+  $scope.mouseDown = function() {
+    $scope.message = "Mouse  Down";
+  };
+
+  $scope.mouseUp = function() {
+    $scope.message = "Mouse  Up";
+  };
+
+  $scope.mouseClick = function() {
+    $scope.message = "Mouse Clicked";
+  };
+
+  // Keyboard Events
+  $scope.keyDown = function(event) {
+    $scope.message = "Key Down: " + event.key;
+  };
+
+  $scope.keyUp = function(event) {
+    $scope.message = "Key Up: " + event.key;
+  };
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>AngularJS Form Validation</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="myCtrl">
+<h2>Employee Registration Form</h2>
+<form name="myForm" novalidate>
+<label>Name:</label>
+<input type="text" name="name" ng-model="student.name" required>
+<span ng-show="myForm.name.$touched && myForm.name.$invalid" style="color:red;">
+Name is required
+</span>
+<br><br>
+<label>Email ID:</label>
+<input type="email id" name="email id" ng-model="student.email id" required>
+<span ng-show="myForm.email.$touched && myForm.email.$invalid" style="color:red;">
+email id is required
+</span>
+<br><br>
+<label>Age:</label>
+<input type="number" name="age" ng-model="student.age" min="18" max="60" required>
+<span ng-show="myForm.age.$touched && myForm.age.$invalid" style="color:red;">
+age is required
+</span>
+<br><br>
+<label for="department">Select Department:</label><br>
+    <select id="department" name="department">
+        <option value="">--Select--</option>
+        <option value="cse">Manager</option>
+        <option value="ece">HR</option>
+        <option value="mech">Clark</option>
+        <option value="civil">Finance</option>
+       
+    </select>
+
+    <br><br>
+
+    <!-- Gender Radio Buttons -->
+    <label>Gender:</label><br>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">Male</label><br>
+
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Female</label><br>
+
+    <input type="radio" id="other" name="gender" value="other">
+    <label for="other">Other</label>
+
+    <br><br>
+<label>contact number:</label>
+<input type="contact number" name="contact number" ng-model="student.contact number" required>
+<span ng-show="myForm.email.$touched && myForm.email.$invalid" style="color:red;">
+contact is required
+</span>
+<br><br>
+
+<label>Address:</label>
+<input type="Address" name="Address" ng-model="student.Address" required>
+<span ng-show="myForm.email.$touched && myForm.email.$invalid" style="color:red;">
+address is required
+</span>
+<br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button ng-disabled="myForm.$invalid">Submit</button>
+</form>
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+$scope.student = {};
+});
+</script>
+</body>
+</html>

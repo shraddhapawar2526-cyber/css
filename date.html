@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Filters Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 6px;
+            width: 260px;
+        }
+        button {
+            padding: 6px 15px;
+            margin-top: 10px;
+        }
+        .output {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .filter {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>User Input Form</h2>
+
+
+    <!-- Flexible Date Input -->
+    <input type="text" id="udate" placeholder="Enter Date (any format)"><br>
+
+    <button onclick="showData()">Submit</button>
+
+    <div class="output" id="result"></div>
+    <div class="filter" id="filters"></div>
+
+    <script>
+        function showData() {
+
+            // Flexible Date Handling
+            let userDate = document.getElementById("udate").value;
+
+            // Replace separators and convert to Date
+            let cleanDate = userDate.replace(/[-. ]/g, "/");
+            let d = new Date(cleanDate);
+
+            // Month Day Year format
+            let months = [
+                "January","February","March","April","May","June",
+                "July","August","September","October","November","December"
+            ];
+
+            let formattedDate =
+                months[d.getMonth()] + " " +
+                d.getDate() + " " +
+                d.getFullYear();
+
+            // Output
+            document.getElementById("result").innerHTML =
+              
+                "Date: " + formattedDate;
+
+            
+        }
+    </script>
+
+</body>
+</html>

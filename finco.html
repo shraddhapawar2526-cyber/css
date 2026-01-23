@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="attendanceApp">
+<head>
+    <meta charset="UTF-8">
+    <title>College Attendance Management</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 260px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        thead {
+            background: #1e88e5;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7f9fc;
+        }
+
+        tbody tr:hover {
+            background: #e3f2fd;
+            transition: 0.3s;
+        }
+
+        .present {
+            background: #c8e6c9;
+            color: #2e7d32;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .absent {
+            background: #ffcdd2;
+            color: #c62828;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .summary {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f1f8ff;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+
+<body ng-controller="AttendanceController">
+
+<div class="container">
+    <h2>College Attendance Management System</h2>
+
+    <div class="filters">
+        <input type="text" ng-model="searchText" placeholder="Search by Name or Roll No">
+        <select ng-model="statusFilter">
+            <option value="">All Students</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Status</th>
+                <th>Mark Attendance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="student in students | filter:searchText | filter:{status:statusFilter}">
+                <td>{{$index + 1}}</td>
+                <td>{{student.roll}}</td>
+                <td>{{student.name}}</td>
+                <td>
+                    <span ng-class="student.status === 'Present' ? 'present' : 'absent'">
+                        {{student.status}}
+                    </span>
+                </td>
+                <td>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" ng-model="student.status"
+                                   value="Present" ng-change="updateSummary()"> Present
+                        </label>
+                        <label>
+                            <input type="radio" ng-model="student.status"
+                                   value="Absent" ng-change="updateSummary()"> Absent
+                        </label>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="summary">
+        <div>Total: {{totalStudents}}</div>
+        <div>Present: {{presentCount}}</div>
+        <div>Absent: {{absentCount}}</div>
+    </div>
+
+    <div style="text-align:center;">
+        <button ng-click="resetAttendance()">Reset Attendance</button>
+    </div>
+</div>
+
+<script>
+    var app = angular.module('attendanceApp', []);
+
+    app.controller('AttendanceController', function ($scope) {
+
+        $scope.students = [
+            { roll: 1, name: 'Rahul Sharma', status: 'Absent' },
+            { roll: 2, name: 'Priya Verma', status: 'Absent' },
+            { roll: 3, name: 'Amit Patel', status: 'Absent' },
+            { roll: 4, name: 'Sneha Kulkarni', status: 'Absent' },
+            { roll: 5, name: 'Aradhya Patil', status: 'Absent' }
+        ];
+
+        $scope.updateSummary = function () {
+            $scope.totalStudents = $scope.students.length;
+            $scope.presentCount = $scope.students.filter(s => s.status === 'Present').length;
+            $scope.absentCount = $scope.students.filter(s => s.status === 'Absent').length;
+        };
+
+        $scope.resetAttendance = function () {
+            $scope.students.forEach(s => s.status = 'Absent');
+            $scope.updateSummary();
+        };
+
+        $scope.updateSummary();
+    });
+</script>
+
+</body>
+</html>
